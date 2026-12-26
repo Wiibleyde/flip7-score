@@ -1,0 +1,161 @@
+@import '@fontsource/bebas-neue/latin-400.css';
+@import '@fontsource/bebas-neue/latin-ext-400.css';
+@import '@fontsource/barlow-semi-condensed/latin-500.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+
+  --color-ink: #26176b;
+  --color-sky: #86d0ec;
+  --color-sea: #2b93bd;
+  --color-sun: #ffe617;
+  --color-flame: #cc2a1f;
+  --color-paper: #fbf3e2;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    background: var(--color-sky);
+    color: var(--color-ink);
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  a[href],
+  button,
+  summary,
+  label[for] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .band {
+    margin-inline: calc(50% - 52vw);
+    border-block: 3px solid var(--color-ink);
+    background: white;
+    box-shadow:
+      inset 0 5px 0 white,
+      inset 0 8px 0 var(--color-sea),
+      inset 0 -5px 0 white,
+      inset 0 -8px 0 var(--color-sea);
+    transform: rotate(-3deg);
+  }
+  @media (width >= 48rem) {
+    .band {
+      transform: rotate(-1deg);
+    }
+  }
+
+  .ribbon {
+    border: 3px solid var(--color-ink);
+    border-radius: 6px;
+    background: white;
+    box-shadow:
+      inset 0 0 0 5px var(--color-sun),
+      inset 0 0 0 7px var(--color-ink);
+    padding: 7px;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--color-ink);
+    border-radius: 6px;
+    background: white;
+    padding: 0.25rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--color-paper);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    border-style: dashed;
+    background: #dcebf2;
+  }
+
+  .btn-main {
+    background: var(--color-sun);
+    font-size: 1.125rem;
+  }
+  .btn-main:hover:not(:disabled) {
+    background: #fff07a;
+  }
+
+  .btn-danger,
+  .btn-danger[aria-pressed='true'] {
+    color: var(--color-flame);
+  }
+  .btn-danger[aria-pressed='true'] {
+    background: var(--color-flame);
+    color: white;
+  }
+
+  .field {
+    min-height: 3rem;
+    width: 100%;
+    border: 3px solid var(--color-ink);
+    border-radius: 6px;
+    background: white;
+    padding-inline: 0.75rem;
+    font-size: 1.125rem;
+  }
+
+  .card {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 2px solid var(--color-ink);
+    border-radius: 7px;
+  }
+  .card:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+  .card:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .card:disabled {
+    opacity: 0.45;
+  }
+  .card[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--color-ink);
+    transform: translateY(-4px);
+  }
+
+  dialog::backdrop {
+    background: rgb(38 23 107 / 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 120ms ease-out;
+  }
+}

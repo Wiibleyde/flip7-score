@@ -1,0 +1,53 @@
+{
+  "name": "flip7-score",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "bun --bun vite dev --port 3000",
+    "dev:lan": "bun --bun vite dev --port 3000 --host",
+    "build": "bun --bun vite build",
+    "preview": "bun --bun vite preview",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
+    "@tanstack/router-core": "1.173.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@tanstack/intent": "0.5.7",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0"
+  },
+  "intent": {
+    "skills": [
+      "@tailwindcss/vite",
+      "@tanstack/react-router",
+      "@tanstack/react-start",
+      "@tanstack/router-core",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@vitejs/plugin-react",
+      "react",
+      "react-dom",
+      "tailwindcss",
+      "typescript",
+      "vite"
+    ]
+  }
+}
