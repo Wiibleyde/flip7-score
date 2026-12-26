@@ -1,6 +1,6 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Wordmark } from '#/components/Band'
+import { Logo } from '#/components/deco/Logo'
 import { ConfirmDialog } from '#/components/ConfirmDialog'
 import { Loading, Page } from '#/components/Page'
 import { SetupForm } from '#/components/SetupForm'
@@ -25,12 +25,12 @@ function Home() {
 
   return (
     <Page>
-      <Wordmark />
+      <Logo />
       {!ready && <Loading />}
       {ready && (
         <>
           {game && (
-            <Link to="/partie" className="btn btn-main mb-5 w-full">
+            <Link to="/partie" className="btn btn-main mb-6 w-full">
               {inProgress ? 'Reprendre la partie en cours' : 'Revoir le dernier tableau'}
             </Link>
           )}
@@ -45,6 +45,7 @@ function Home() {
           />
         </>
       )}
+      <p className="mt-6 text-center">Projet personnel, sans lien avec l'éditeur de Flip 7.</p>
       <ConfirmDialog
         open={pending !== null}
         title="Remplacer la partie ?"

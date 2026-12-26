@@ -30,7 +30,7 @@ export function ScoreTable({ game }: { game: Game }) {
   const rows = standings(game)
   const started = game.rounds.length > 0
   return (
-    <div className="ribbon">
+    <div className="panel p-1.5">
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tableau des scores">
         <table className="w-full border-collapse text-center">
           <thead>

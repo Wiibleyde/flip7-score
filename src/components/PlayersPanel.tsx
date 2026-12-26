@@ -21,7 +21,7 @@ export function PlayersPanel({ game }: { game: Game }) {
   return (
     <details>
       <summary className="btn w-full">Ajouter ou retirer un joueur</summary>
-      <div className="ribbon mt-3">
+      <div className="panel mt-3">
         <div className="p-4">
           <ul className="divide-y-2 divide-sky">
             {game.players.map(({ id, name, left }) => (

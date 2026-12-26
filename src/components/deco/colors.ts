@@ -1,0 +1,7 @@
+export const INK = '#26176b'
+export const YELLOW = '#ffe21a'
+export const YELLOW_DARK = '#e0b400'
+export const RED = '#e8412f'
+export const TAN = '#c3ad9a'
+export const CREAM = '#fbf1e0'
+export const SEA = '#2b93bd'

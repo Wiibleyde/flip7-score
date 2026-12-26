@@ -32,6 +32,17 @@ export function scoreEntry(entry: Entry | undefined): number {
   return numbers + sum(entry.bonuses) + (isFlip7(entry) ? FLIP7_BONUS : 0)
 }
 
+export function scoreFormula(hand: CardsEntry): string {
+  const numbers = hand.numbers.join(' + ')
+  const grouped = hand.double && hand.numbers.length > 1 ? `(${numbers})` : numbers
+  const terms = [
+    hand.double && numbers ? `${grouped} × 2` : numbers,
+    ...hand.bonuses.map(String),
+    isFlip7(hand) ? `${FLIP7_BONUS} (Flip 7)` : '',
+  ].filter(Boolean)
+  return `${terms.join(' + ') || '0 × 2'} = ${scoreEntry(hand)}`
+}
+
 export function heldEntry(entry: Entry | undefined): Entry | undefined {
   return entry?.kind === 'bust' ? entry.previous : entry
 }

@@ -1,10 +1,10 @@
+import { INK } from './deco/colors'
 import { outcome, progression, type Game } from '#/game/game'
 
 const COLORS = [
   '#e3202f', '#4bb8cf', '#4cb648', '#b53aa6', '#f9a11b', '#8093e6',
   '#e6007e', '#94757c', '#e3e51a', '#ea8270', '#b9d968', '#cbb5ae',
 ]
-const INK = '#26176b'
 const WIDTH = 344
 const LEFT = 32
 const TOP = 14
@@ -56,9 +56,9 @@ export function ScoreChart({ game }: { game: Game }) {
     .sort((a, b) => Number(a.wins) - Number(b.wins))
 
   return (
-    <section className="ribbon mt-5">
+    <section className="panel mt-6">
       <div className="p-3">
-        <h2 className="text-center font-display text-3xl leading-none">Les scores manche par manche</h2>
+        <h2 className="title text-center">Les scores manche par manche</h2>
         <svg
           viewBox={`0 0 ${WIDTH} ${bottom + 38}`}
           width={WIDTH}

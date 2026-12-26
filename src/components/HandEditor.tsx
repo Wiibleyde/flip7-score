@@ -33,7 +33,7 @@ export function HandEditor({ entry, onChange }: Props) {
 
   return (
     <>
-      <div role="group" aria-label="Cartes numéro" className="grid grid-cols-5 gap-2 sm:grid-cols-7">
+      <div role="group" aria-label="Cartes numéro" className="grid grid-cols-5 gap-x-1.5 gap-y-2 sm:grid-cols-7">
         {NUMBER_CARDS.map((value) => {
           const pressed = hand?.numbers.includes(value) ?? false
           return (
@@ -48,7 +48,7 @@ export function HandEditor({ entry, onChange }: Props) {
         })}
       </div>
 
-      <div role="group" aria-label="Cartes bonus" className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-7">
+      <div role="group" aria-label="Cartes bonus" className="mt-3 grid grid-cols-3 gap-1.5 min-[372px]:grid-cols-6 sm:grid-cols-7">
         {BONUS_CARDS.map((value) => (
           <BonusCard
             key={value}
@@ -66,7 +66,7 @@ export function HandEditor({ entry, onChange }: Props) {
         />
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-3 flex items-center justify-between gap-3">
         <label htmlFor="manual" className="font-bold">Ou entre le score directement</label>
         <input
           id="manual"

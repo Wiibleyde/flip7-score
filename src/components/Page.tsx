@@ -2,9 +2,18 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import type { Game } from '#/game/game'
 import { useGameState } from '#/game/store'
+import { PageFrame } from './deco/Frame'
+import { BottomMedal, Medal, type MedalContent } from './deco/Medal'
 
-export function Page({ children }: { children: ReactNode }) {
-  return <main className="mx-auto w-full max-w-2xl px-4 pb-8">{children}</main>
+export function Page({ medal, children }: { medal?: MedalContent; children: ReactNode }) {
+  return (
+    <div className="card-back">
+      <PageFrame />
+      <Medal content={medal} />
+      <BottomMedal />
+      <main className="relative px-5 pt-21 pb-21 min-[360px]:px-6.5">{children}</main>
+    </div>
+  )
 }
 
 export function Loading() {
@@ -15,7 +24,7 @@ export function SaveWarning() {
   const { saveFailed } = useGameState()
   if (!saveFailed) return null
   return (
-    <p role="alert" className="my-3 rounded-md border-3 border-flame bg-white p-3 font-bold text-flame">
+    <p role="alert" className="error my-3 text-base">
       Le navigateur refuse d'enregistrer la partie. Garde cette page ouverte, sinon les scores seront perdus.
     </p>
   )
@@ -23,7 +32,7 @@ export function SaveWarning() {
 
 export function Message({ text, to, label }: { text: string; to: '/' | '/partie'; label: string }) {
   return (
-    <div className="ribbon mt-10">
+    <div className="panel mt-10">
       <div className="p-5 text-center">
         <h1 className="text-xl font-bold">{text}</h1>
         <Link to={to} className="btn btn-main mt-4">{label}</Link>
@@ -32,10 +41,15 @@ export function Message({ text, to, label }: { text: string; to: '/' | '/partie'
   )
 }
 
-export function WithGame({ children }: { children: (game: Game) => ReactNode }) {
+type WithGameProps = {
+  medal: (game: Game) => MedalContent | undefined
+  children: (game: Game) => ReactNode
+}
+
+export function WithGame({ medal, children }: WithGameProps) {
   const { ready, game } = useGameState()
   return (
-    <Page>
+    <Page medal={game ? medal(game) : undefined}>
       {!ready && <Loading />}
       {ready && !game && (
         <Message text="Aucune partie en cours sur cet appareil." to="/" label="Créer une partie" />

@@ -8,8 +8,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-      { name: 'theme-color', content: '#86d0ec' },
-      { title: 'Flip 7, feuille de score' },
+      { name: 'theme-color', content: '#1c8fba' },
+      { title: 'Calculateur de points pour Flip 7' },
+      {
+        name: 'description',
+        content: 'Touche les cartes de chaque joueur, le calculateur compte les points et tient le classement de ta partie de Flip 7.',
+      },
     ],
     links: [
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

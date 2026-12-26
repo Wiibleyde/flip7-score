@@ -1,6 +1,6 @@
-# Flip 7, feuille de score
+# Calculateur de points pour Flip 7
 
-Feuille de score pour le jeu de cartes Flip 7, sur un seul téléphone pour toute la table.
+Compte les points et tient le classement d'une partie du jeu de cartes Flip 7, sur un seul téléphone pour toute la table.
 Projet personnel, sans lien avec l'éditeur du jeu.
 
 ```bash

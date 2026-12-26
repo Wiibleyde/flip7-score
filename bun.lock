@@ -5,6 +5,7 @@
     "": {
       "name": "flip7-score",
       "dependencies": {
+        "@fontsource-variable/archivo": "^6.0.0",
         "@fontsource/barlow-semi-condensed": "^6.0.0",
         "@fontsource/bebas-neue": "^6.0.0",
         "@tailwindcss/vite": "^4.1.18",
@@ -59,6 +60,8 @@
     "@babel/traverse": ["@babel/traverse@7.29.20", "", { "dependencies": { "@babel/code-frame": "^7.29.20", "@babel/generator": "^7.29.20", "@babel/helper-globals": "^7.29.17", "@babel/parser": "^7.29.20", "@babel/template": "^7.29.17", "@babel/types": "^7.29.20", "debug": "^4.3.1" } }, "sha512-yJWBUn9KwtMmRXwyAd0fSntKcxke1Mre5zP58Img03DpZnp1Rz/w4OFAn0y/7Jz3EaaonB8ENwe68URV8d8Rhg=="],
 
     "@babel/types": ["@babel/types@7.29.20", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.20", "@babel/helper-validator-identifier": "^7.29.20" } }, "sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg=="],
+
+    "@fontsource-variable/archivo": ["@fontsource-variable/archivo@6.0.0", "", {}, "sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA=="],
 
     "@fontsource/barlow-semi-condensed": ["@fontsource/barlow-semi-condensed@6.0.0", "", {}, "sha512-481LKaFJfCjRPzMmyEjkI6U57+WPXe8XtbvDD5oGQ6yDnksvDyKwHwX91u99u128for2M8lU9/Pl2RmXe1WpQg=="],
 

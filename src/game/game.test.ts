@@ -17,15 +17,17 @@ import {
 } from './game'
 import {
   scoreEntry,
+  scoreFormula,
   toggleBonus,
   toggleBust,
   toggleDouble,
   toggleNumber,
+  type CardsEntry,
   type Entry,
 } from './scoring'
 import { parseGame } from './storage'
 
-const cards = (numbers: number[], bonuses: number[] = [], double = false): Entry => ({
+const cards = (numbers: number[], bonuses: number[] = [], double = false): CardsEntry => ({
   kind: 'cards',
   numbers,
   bonuses,
@@ -56,6 +58,14 @@ describe('score d’une main', () => {
     expect(scoreEntry(cards([], [6]))).toBe(6)
     expect(scoreEntry({ kind: 'bust' })).toBe(0)
   })
+})
+
+test('le calcul affiché suit les cartes', () => {
+  expect(scoreFormula(cards([7, 9], [6]))).toBe('7 + 9 + 6 = 22')
+  expect(scoreFormula(cards([7, 9], [6], true))).toBe('(7 + 9) × 2 + 6 = 38')
+  expect(scoreFormula(cards([5], [], true))).toBe('5 × 2 = 10')
+  expect(scoreFormula(cards([], [], true))).toBe('0 × 2 = 0')
+  expect(scoreFormula(cards([0, 1, 2, 3, 4, 5, 6]))).toBe('0 + 1 + 2 + 3 + 4 + 5 + 6 + 15 (Flip 7) = 36')
 })
 
 describe('sélection des cartes', () => {

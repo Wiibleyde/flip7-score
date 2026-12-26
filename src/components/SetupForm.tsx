@@ -16,18 +16,18 @@ export function SetupForm({ initialNames, initialTarget, onStart }: Props) {
   const goalValid = Number.isInteger(goal) && goal >= 1 && goal <= 9999
 
   return (
-    <section className="ribbon">
-      <div className="p-4 sm:p-6">
-        <h2 className="font-display text-3xl leading-none">Qui joue ?</h2>
+    <section>
+      <div>
+        <h2 className="title">Qui joue ?</h2>
 
         {names.length > 0 && (
-          <ul className="mt-3 divide-y-2 divide-sky">
+          <ul className="mt-3 divide-y-2 divide-ink border-b-2 border-ink">
             {names.map((name) => (
               <li key={name} className="flex items-center justify-between gap-3">
                 <span className="min-w-0 text-xl font-bold wrap-anywhere">{name}</span>
                 <button
                   type="button"
-                  className="min-h-11 shrink-0 px-2 font-bold text-flame underline underline-offset-4 hover:no-underline active:text-ink"
+                  className="min-h-11 shrink-0 px-2 font-bold underline underline-offset-4 hover:no-underline active:bg-sun"
                   aria-label={`Retirer ${name}`}
                   onClick={() => setNames(names.filter((n) => n !== name))}
                 >
@@ -56,7 +56,7 @@ export function SetupForm({ initialNames, initialTarget, onStart }: Props) {
             aria-describedby="target-help"
             onChange={(event) => setTarget(event.target.value.replace(/\D/g, ''))}
           />
-          <p id="target-help" className={goalValid ? 'mt-1' : 'mt-1 font-bold text-flame'}>
+          <p id="target-help" className={goalValid ? 'mt-1' : 'error mt-1'}>
             {goalValid ? 'La règle du jeu dit 200.' : 'Entre un nombre de 1 à 9999.'}
           </p>
         </div>

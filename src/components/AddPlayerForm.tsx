@@ -48,7 +48,7 @@ export function AddPlayerForm({ names, full, help, onAdd }: Props) {
         />
         <button type="submit" className="btn shrink-0" disabled={full}>Ajouter</button>
       </div>
-      <p id="player-help" role="status" className={error ? 'mt-1 font-bold text-flame' : 'mt-1'}>
+      <p id="player-help" role="status" className={error ? 'error mt-1' : 'mt-1'}>
         {error || (full ? `${MAX_PLAYERS} joueurs maximum.` : help)}
       </p>
     </form>

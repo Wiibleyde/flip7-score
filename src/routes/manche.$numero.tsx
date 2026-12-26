@@ -1,6 +1,6 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-import { PageTitle } from '#/components/Band'
+import { Band } from '#/components/deco/Band'
 import { ConfirmDialog } from '#/components/ConfirmDialog'
 import { HandEditor } from '#/components/HandEditor'
 import { Message, WithGame } from '#/components/Page'
@@ -14,11 +14,13 @@ import {
   type Game,
   type Round,
 } from '#/game/game'
-import { isFlip7, scoreEntry, toggleBust, type Entry } from '#/game/scoring'
+import { isFlip7, scoreEntry, scoreFormula, toggleBust, type Entry } from '#/game/scoring'
 import { updateGame } from '#/game/store'
 
 export const Route = createFileRoute('/manche/$numero')({
-  head: ({ params }) => ({ meta: [{ title: `Manche ${params.numero}, Flip 7` }] }),
+  head: ({ params }) => ({ meta: [{ title: `Manche ${params.numero}, calculateur pour Flip 7` }] }),
+  validateSearch: (search: Record<string, unknown>): { joueur?: string } =>
+    typeof search.joueur === 'string' ? { joueur: search.joueur } : {},
   component: RoundPage,
 })
 
@@ -26,7 +28,9 @@ function RoundPage() {
   const { numero } = Route.useParams()
   const index = Number(numero) - 1
   return (
-    <WithGame>
+    <WithGame
+      medal={(game) => (roundAt(game, index) ? { label: 'Manche', value: numero } : undefined)}
+    >
       {(game) => {
         const round = roundAt(game, index)
         return round ? (
@@ -46,12 +50,20 @@ function entrySummary(entry: Entry | undefined): string {
   return `${scoreEntry(entry)} pts`
 }
 
+function calculation(entry: Entry | undefined): string {
+  if (entry?.kind === 'cards') return scoreFormula(entry)
+  if (entry?.kind === 'bust') return 'Sauté : la manche vaut 0'
+  if (entry?.kind === 'manual') return 'Score entré à la main'
+  return 'Touche les cartes, le calcul s’affiche ici'
+}
+
 function RoundEditor({ game, round, index }: { game: Game; round: Round; index: number }) {
   const navigate = useNavigate()
+  const { joueur } = Route.useSearch()
   const isDraft = index === game.rounds.length
   const players = participants(game, index)
   const [selectedId, setSelectedId] = useState(
-    (missingPlayers(game, index)[0] ?? players[0]!).id,
+    (players.find((p) => p.id === joueur) ?? missingPlayers(game, index)[0] ?? players[0]!).id,
   )
   const [confirming, setConfirming] = useState(false)
 
@@ -74,16 +86,18 @@ function RoundEditor({ game, round, index }: { game: Game; round: Round; index: 
 
   return (
     <>
-      <PageTitle>{`Manche ${index + 1}`}</PageTitle>
+      <Band text={active.name}>
+        <span className="sr-only">Manche {index + 1}, cartes de </span>
+      </Band>
 
-      <div role="group" aria-label="Joueurs" className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1">
+      <div role="group" aria-label="Joueurs" className="-mx-3 mb-4 flex gap-1.5 overflow-x-auto px-3 py-1">
         {players.map((player) => (
           <button
             key={player.id}
             type="button"
             aria-pressed={player.id === activeId}
             onClick={() => setSelectedId(player.id)}
-            className="min-h-12 shrink-0 rounded-md border-3 border-ink bg-white px-3 leading-tight hover:bg-paper active:bg-sun aria-pressed:bg-ink aria-pressed:text-white"
+            className="min-h-12 min-w-17 shrink-0 grow rounded border-[2.5px] border-ink bg-white px-2 leading-tight whitespace-nowrap hover:bg-paper active:bg-sun aria-pressed:bg-ink aria-pressed:text-white"
           >
             <span className="block font-bold">{player.name}</span>
             <span className="block text-sm">{entrySummary(round[player.id])}</span>
@@ -91,7 +105,6 @@ function RoundEditor({ game, round, index }: { game: Game; round: Round; index: 
         ))}
       </div>
 
-      <h2 className="mt-4 mb-3 text-xl font-bold wrap-anywhere">Cartes de {active.name}</h2>
       <HandEditor entry={entry} onChange={change} />
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -103,15 +116,16 @@ function RoundEditor({ game, round, index }: { game: Game; round: Round; index: 
         )}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 mt-5 border-t-3 border-ink bg-sky px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="flex items-stretch gap-3">
-          <p aria-live="polite" className="min-w-16 text-center">
+      <div className="sticky bottom-0 -mx-3 mt-5 border-y-3 border-ink bg-sky px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <p className="mb-2 text-center leading-tight font-bold">{calculation(entry)}</p>
+        <div className="flex items-stretch gap-2">
+          <p aria-live="polite" className="min-w-14 text-center">
             <span className="block font-display text-4xl leading-none">{scoreEntry(entry)}</span>
             <span className="text-sm font-bold">{entry?.kind === 'bust' ? 'sauté' : isFlip7(entry) ? 'Flip 7 !' : 'points'}</span>
           </p>
           <button
             type="button"
-            className="btn btn-danger"
+            className="btn btn-danger shrink-0 px-3"
             aria-pressed={entry?.kind === 'bust'}
             onClick={() => change(toggleBust)}
           >

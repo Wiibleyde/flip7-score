@@ -1,27 +1,37 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { PageTitle } from '#/components/Band'
+import { useState } from 'react'
+import { Band } from '#/components/deco/Band'
 import { WithGame } from '#/components/Page'
+import { PlayerRounds } from '#/components/PlayerRounds'
 import { PlayersPanel } from '#/components/PlayersPanel'
 import { ScoreChart } from '#/components/ScoreChart'
+import { ScoreRibbon } from '#/components/ScoreRibbon'
 import { ScoreTable } from '#/components/ScoreTable'
 import { activePlayers, createGame, outcome, type Game } from '#/game/game'
 import { startGame } from '#/game/store'
 
 export const Route = createFileRoute('/partie')({
-  head: () => ({ meta: [{ title: 'Tableau des scores, Flip 7' }] }),
-  component: () => <WithGame>{(game) => <Board game={game} />}</WithGame>,
+  head: () => ({ meta: [{ title: 'Classement, calculateur pour Flip 7' }] }),
+  component: () => (
+    <WithGame medal={(game) => ({ label: 'Objectif', value: String(game.target) })}>
+      {(game) => <Board game={game} />}
+    </WithGame>
+  ),
 })
 
 function Board({ game }: { game: Game }) {
+  const [playerId, setPlayerId] = useState<string | null>(null)
   const result = outcome(game)
   const next = game.rounds.length + 1
   const draftStarted = Object.keys(game.draft).length > 0
 
   return (
     <>
-      <PageTitle>
-        {result.status === 'won' ? `${result.winner.name} gagne !` : `Partie en ${game.target} points`}
-      </PageTitle>
+      {result.status === 'won' ? (
+        <Band text={`${result.winner.name} gagne !`} />
+      ) : (
+        <h1 className="sr-only">Partie en {game.target} points</h1>
+      )}
 
       {result.status === 'tie' && (
         <p role="status" className="mb-4 text-center text-lg font-bold">
@@ -29,7 +39,12 @@ function Board({ game }: { game: Game }) {
         </p>
       )}
 
-      <ScoreTable game={game} />
+      <ScoreRibbon game={game} onSelect={setPlayerId} />
+      <p className="mt-4 text-center font-bold">
+        {game.rounds.length > 0
+          ? 'Touche un joueur pour voir ou corriger ses manches.'
+          : 'Le classement se mettra à jour après chaque manche.'}
+      </p>
       {result.status === 'won' && <ScoreChart game={game} />}
 
       <div className="mt-5 flex flex-col gap-3">
@@ -46,9 +61,19 @@ function Board({ game }: { game: Game }) {
             {draftStarted ? `Reprendre la manche ${next}` : `Saisir la manche ${next}`}
           </Link>
         )}
+        {game.rounds.length > 0 && (
+          <details>
+            <summary className="btn w-full">Tableau de toutes les manches</summary>
+            <div className="mt-3">
+              <ScoreTable game={game} />
+            </div>
+          </details>
+        )}
         {result.status !== 'won' && <PlayersPanel game={game} />}
         <Link to="/" className="btn">Nouvelle partie</Link>
       </div>
+
+      <PlayerRounds game={game} playerId={playerId} onClose={() => setPlayerId(null)} />
     </>
   )
 }
