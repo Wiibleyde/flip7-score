@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Band } from '#/components/deco/Band'
+import { Footer } from '#/components/Footer'
 import { WithGame } from '#/components/Page'
 import { PlayerRounds } from '#/components/PlayerRounds'
 import { PlayersPanel } from '#/components/PlayersPanel'
@@ -73,6 +74,7 @@ function Board({ game }: { game: Game }) {
         <Link to="/" className="btn">Nouvelle partie</Link>
       </div>
 
+      <Footer />
       <PlayerRounds game={game} playerId={playerId} onClose={() => setPlayerId(null)} />
     </>
   )

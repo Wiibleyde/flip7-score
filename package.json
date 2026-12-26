@@ -2,6 +2,7 @@
   "name": "flip7-score",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "imports": {
     "#/*": "./src/*"
   },
@@ -10,7 +11,8 @@
     "dev:lan": "bun --bun vite dev --port 3000 --host",
     "build": "bun --bun vite build",
     "preview": "bun --bun vite preview",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "start": "bun .output/server/index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
@@ -31,6 +33,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "nitro": "3.0.261103-rc",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"
   },

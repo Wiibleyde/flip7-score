@@ -2,6 +2,7 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Logo } from '#/components/deco/Logo'
 import { ConfirmDialog } from '#/components/ConfirmDialog'
+import { Footer } from '#/components/Footer'
 import { Loading, Page } from '#/components/Page'
 import { SetupForm } from '#/components/SetupForm'
 import { DEFAULT_TARGET, activePlayers, createGame, outcome, type Game } from '#/game/game'
@@ -45,7 +46,7 @@ function Home() {
           />
         </>
       )}
-      <p className="mt-6 text-center">Projet personnel, sans lien avec l'éditeur de Flip 7.</p>
+      <Footer />
       <ConfirmDialog
         open={pending !== null}
         title="Remplacer la partie ?"
